@@ -1,0 +1,19 @@
+The instructions are similar to the ones at
+https://github.com/own-pt/own-en/wiki/Bootstrap. For Portuguese WN
+data, look at this [[https://github.com/own-pt/openWordnet-PT/blob/df754c2e4ee72127553147f16d0d2fedd6b0a9fb/own-pt.nt.gz][file]], which must be concatenated with the
+(corrected) English WN data.
+
+Before bootstrapping the text files, note that [[https://github.com/own-pt/mill/][mill]] supports the
+development of multiple independent wordnets. The above RDF contains
+two WordNets, but the Portuguese one is not independent from the
+English one (it contains no synset links). The Portuguese version is
+also incomplete, which would have =mill= throw several validation
+errors (e.g., a synset *must* have at least one wordsense and a
+definition). The script at =bootstrap/fill-pt.py= 'fills' the missing
+Portuguese data, adding English placeholders for missing wordsenses
+and definitions, and adding to the Portuguese WN the relations it
+implicitly takes from the English WN.
+
+After running this script and obtaining new RDF data you can generate
+an initial version of the text files read by =mill= in the same way as
+in https://github.com/own-pt/own-en/wiki/Bootstrap.

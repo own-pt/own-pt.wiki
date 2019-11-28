@@ -9,11 +9,11 @@ two WordNets, but the Portuguese one is not independent from the
 English one (it contains no synset links). The Portuguese version is
 also incomplete, which would have =mill= throw several validation
 errors (e.g., a synset *must* have at least one wordsense and a
-definition). The script at =bootstrap/fill-pt.py= 'fills' the missing
+definition). The script at [[https://github.com/own-pt/mill/blob/master/python/bootstrap-pt.py][mill's repository]] ‘fills’ the missing
 Portuguese data, adding English placeholders for missing wordsenses
 and definitions, and adding to the Portuguese WN the relations it
-implicitly takes from the English WN.
+implicitly takes from the English WN; it then performs the conversion.
 
-After running this script and obtaining new RDF data you can generate
-an initial version of the text files read by =mill= in the same way as
-in https://github.com/own-pt/own-en/wiki/Bootstrap.
+Try running
+: python python/bootstrap-pt.py --help
+in the root of =mill='s repository for help.
